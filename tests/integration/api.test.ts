@@ -45,6 +45,7 @@ describe("GET /api/v1/algorithms", () => {
     expect(response.status).toBe(200);
     expect(response.body.algorithms).toContain("mergesort");
     expect(response.body.algorithms).toContain("fibonacci");
+    expect(response.body.algorithms).toContain("matmul");
   });
 });
 
@@ -84,6 +85,22 @@ describe("POST /api/v1/benchmark", () => {
       expect(response.body.timeMs).toBeGreaterThanOrEqual(0);
     },
   );
+
+  it("mide matmul con el formato del contrato", async () => {
+    const response = await request(app.server)
+      .post("/api/v1/benchmark")
+      .send({ algorithm: "matmul", size: 10 });
+
+    expect(response.status).toBe(200);
+    expect(response.body).toEqual({
+      language: "typescript",
+      algorithm: "matmul",
+      size: 10,
+      timeMs: expect.any(Number),
+      runs: 5,
+    });
+    expect(response.body.timeMs).toBeGreaterThanOrEqual(0);
+  });
 
   it.each([0, -5, 1.5])(
     "devuelve 400 para fibonacci con size %s",

@@ -143,6 +143,9 @@ y cubren:
   valores en `[0, 1)`.
 - El adaptador `run`: devuelve `void` y no modifica las matrices de entrada.
 - El registro con el nombre canónico.
+- Un test de integración en
+  [`tests/integration/api.test.ts`](../tests/integration/api.test.ts) que
+  ejecuta el benchmark de `matmul` a través de la API.
 
 ```bash
 npm test -- tests/unit/matmul.test.ts
