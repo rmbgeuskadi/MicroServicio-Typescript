@@ -111,6 +111,8 @@ Propiedades:
     plano no sabe cuántas filas tiene.
   - La función `multiply(a, b, n)` se exporta aparte para poder probarla con
     matrices escritas a mano, igual que `mergeSort` en `mergesort.ts`.
+  - `multiply` lanza un `RangeError` si alguna de las matrices no tiene
+    exactamente `n · n` elementos, en lugar de devolver `NaN` sin avisar.
   - La matriz resultado se reserva dentro de `run`, porque el issue fija la
     complejidad espacial en O(n²) para la matriz resultado: reservarla forma
     parte del algoritmo.
@@ -133,6 +135,7 @@ y cubren:
 - Multiplicación por la identidad, por la izquierda y por la derecha.
 - Una `2 × 2` y una `3 × 3` con el resultado calculado a mano.
 - Multiplicación por la matriz nula.
+- Error si alguna matriz no tiene `n · n` elementos.
 - Matrices aleatorias de `30 × 30` comparadas con una implementación de
   referencia independiente, que usa arrays de arrays en lugar de índices
   planos.

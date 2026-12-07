@@ -29,6 +29,9 @@ export function multiply(
   b: Float64Array,
   n: number,
 ): Float64Array {
+  if (a.length !== n * n || b.length !== n * n) {
+    throw new RangeError(`Se esperaban ${n * n} elementos por matriz`);
+  }
   const c = new Float64Array(n * n);
   for (let i = 0; i < n; i++) {
     for (let j = 0; j < n; j++) {

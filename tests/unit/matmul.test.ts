@@ -69,6 +69,13 @@ describe("matmul", () => {
     expect(Array.from(multiply(a, zeros, 3))).toEqual(new Array(9).fill(0));
   });
 
+  it("falla si alguna matriz no tiene n · n elementos", () => {
+    const ok = mat([1, 2, 3, 4]);
+    const short = mat([1, 2, 3]);
+    expect(() => multiply(short, ok, 2)).toThrow(RangeError);
+    expect(() => multiply(ok, short, 2)).toThrow(RangeError);
+  });
+
   it("coincide con una implementación de referencia en matrices aleatorias", () => {
     const { n, a, b } = matmul.generateInput(30);
     const expected = referenceMultiply(a, b, n);
